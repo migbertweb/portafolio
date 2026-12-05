@@ -24,7 +24,7 @@ export const ThemeToggle: React.FC = () => {
   return (
     <button
       onClick={cycleTheme}
-      className="p-2 rounded-full hover:bg-white/10 transition-colors text-gray-300 hover:text-neon-blue relative group"
+      className="p-2 rounded-full hover:bg-white/10 transition-colors text-fg-muted hover:text-neon-blue relative group"
       aria-label={`Switch theme (current: ${theme})`}
     >
       <motion.div
@@ -38,7 +38,7 @@ export const ThemeToggle: React.FC = () => {
       </motion.div>
       
       {/* Tooltip */}
-      <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs bg-black/80 px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+      <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs bg-black/80 px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none text-white /* text-white intencional: tooltip negro fijo en ambos temas */">
         {theme.charAt(0).toUpperCase() + theme.slice(1)}
       </span>
     </button>

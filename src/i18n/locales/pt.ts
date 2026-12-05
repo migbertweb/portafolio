@@ -7,6 +7,8 @@ const pt = {
       github: 'GitHub',
       skills: 'Habilidades',
       contact: 'Contato',
+      openMenu: 'Abrir menu',
+      closeMenu: 'Fechar menu',
     },
     hero: {
       role: 'Engenheiro Full Stack & DevOps',
@@ -16,6 +18,7 @@ const pt = {
       download_cv: 'Baixar CV',
       contact_me: 'Vamos falar do seu projeto',
       whatsapp: 'WhatsApp',
+      whatsapp_cta: 'WhatsApp',
     },
     about: {
       title: 'Sobre Mim',
@@ -80,6 +83,9 @@ const pt = {
     youtube: {
       title: 'Meus Vídeos',
       description: 'Conteúdo sobre Linux, Docker, Kubernetes e mais no meu canal @MigbertonLinux',
+      carousel_prev: 'Vídeo anterior',
+      carousel_next: 'Próximo vídeo',
+      carousel_go_to: 'Ir ao vídeo {{index}}',
     },
     stats: {
       years: '5+',

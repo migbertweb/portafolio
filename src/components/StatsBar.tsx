@@ -26,10 +26,10 @@ export const StatsBar = () => {
           className="glass-panel p-6 text-center hover:bg-white/5 transition-all"
         >
           <div className="text-3xl mb-2">{statIcons[index]}</div>
-          <div className="text-2xl font-bold text-white mb-1 bg-clip-text text-transparent bg-gradient-to-r from-neon-blue to-neon-purple">
+          <div className="text-2xl font-bold mb-1 bg-clip-text text-transparent bg-gradient-to-r from-neon-blue to-neon-purple">
             {stat.value}
           </div>
-          <div className="text-sm text-gray-400">{stat.label}</div>
+          <div className="text-sm text-fg-muted">{stat.label}</div>
         </motion.div>
       ))}
     </div>

@@ -1,3 +1,5 @@
+import type { Translation } from '../types';
+
 const es = {
   translation: {
     nav: {
@@ -7,15 +9,18 @@ const es = {
       github: 'GitHub',
       skills: 'Habilidades',
       contact: 'Contacto',
+      openMenu: 'Abrir menú',
+      closeMenu: 'Cerrar menú',
     },
     hero: {
-      role: 'Full Stack & DevOps Engineer',
+      role: 'Ingeniero Full Stack & DevOps',
       stack: 'PHP · Python · React · Docker · Kubernetes · CI/CD',
       subtitle: 'Software diseñado para no fallar: deploys zero-downtime, arquitectura limpia y cero deuda técnica oculta.',
       description: 'Ingeniería de software de alta confiabilidad: aplicaciones web escalables, dashboards en tiempo real, sistemas de automatización y soluciones IoT.',
       download_cv: 'Descargar CV',
       contact_me: 'Hablemos de tu proyecto',
       whatsapp: 'WhatsApp',
+      whatsapp_cta: 'WhatsApp',
     },
     about: {
       title: 'Sobre mí',
@@ -25,7 +30,7 @@ const es = {
       title: 'Experiencia Profesional',
       jobs: [
         {
-          role: 'Full Stack Developer & DevOps Consultant (Freelance)',
+          role: 'Desarrollador Full Stack y Consultor DevOps (Freelance)',
           company: 'Migbertweb – Joinville, SC',
           period: '2024 – Presente',
           bullets: [
@@ -37,7 +42,7 @@ const es = {
         {
           role: 'Analista Desarrollador Jr.',
           company: 'TODoca, C.A. – Caracas, VE',
-          period: 'Ene 2018 – May 2020',
+          period: 'Ene 2018 – Mayo 2020',
           bullets: [
             '+40% de confiabilidad del sistema y reducción directa de costos operativos al liderar la migración planificada de servidores físicos a VPS Linux dedicados.',
             'Cero fricción en transacciones: integré APIs RESTful de terceros (pagos, autenticación) con manejo proactivo de excepciones y alta disponibilidad.',
@@ -47,7 +52,7 @@ const es = {
         {
           role: 'Analista Integral de Proyectos',
           company: 'CVG Alcasa – Puerto Ordaz, VE',
-          period: 'May 2012 – Nov 2018',
+          period: 'Mayo 2012 – Nov 2018',
           bullets: [
             'Cero sobrecostos de presupuesto: análisis de factibilidad técnica y modelado predictivo para asignación optimizada de recursos y eliminación de cuellos de botella.',
             'Cronogramas cumplidos en proyectos corporativos mediante levantamiento de requisitos, definición de procesos y seguimiento de indicadores de entrega.',
@@ -80,6 +85,9 @@ const es = {
     youtube: {
       title: 'Mis Videos',
       description: 'Contenido sobre Linux, Docker, Kubernetes y más en mi canal @MigbertonLinux',
+      carousel_prev: 'Vídeo anterior',
+      carousel_next: 'Vídeo siguiente',
+      carousel_go_to: 'Ir al vídeo {{index}}',
     },
     stats: {
       years: '5+',
@@ -162,10 +170,10 @@ const es = {
       cta_subtitle: 'Disponible para proyectos freelance',
     },
     seo: {
-      description: 'Full Stack & DevOps Engineer con 5+ años de experiencia: PHP (Laravel), Python (Django), React, Docker, Kubernetes y CI/CD. Deploys zero-downtime, Clean Architecture y soluciones IoT. Disponible para freelance.',
-      og_description: 'Full Stack & DevOps Engineer: PHP, Python, React, Docker, Kubernetes y CI/CD. Aplicaciones de alta disponibilidad con zero-downtime.',
+      description: 'Ingeniero Full Stack & DevOps con 5+ años de experiencia: PHP (Laravel), Python (Django), React, Docker, Kubernetes y CI/CD. Deploys zero-downtime, Clean Architecture y soluciones IoT. Disponible para freelance.',
+      og_description: 'Ingeniero Full Stack & DevOps: PHP, Python, React, Docker, Kubernetes y CI/CD. Aplicaciones de alta disponibilidad con zero-downtime.',
     },
   },
-};
+} satisfies { translation: Translation };
 
 export default es;

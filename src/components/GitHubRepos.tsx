@@ -84,14 +84,14 @@ export const GitHubRepos = () => {
             <div className="p-3 rounded-xl bg-white/5 group-hover:bg-neon-blue/10 transition-colors">
               <repo.icon size={28} className="text-neon-blue" />
             </div>
-            <ExternalLink size={20} className="text-gray-500 group-hover:text-neon-blue transition-colors" />
+            <ExternalLink size={20} className="text-fg-muted group-hover:text-neon-blue transition-colors" />
           </div>
 
-          <h3 className="text-lg font-bold text-white mb-2 group-hover:text-neon-blue transition-colors line-clamp-1">
+          <h3 className="text-lg font-bold text-fg mb-2 group-hover:text-neon-blue transition-colors line-clamp-1">
             {repo.name}
           </h3>
 
-          <p className="text-gray-400 text-sm mb-4 line-clamp-2 min-h-[40px]">
+          <p className="text-fg-muted text-sm mb-4 line-clamp-2 min-h-[40px]">
             {repo.description}
           </p>
 
@@ -100,19 +100,19 @@ export const GitHubRepos = () => {
               className="w-3 h-3 rounded-full"
               style={{ backgroundColor: repo.languageColor }}
             />
-            <span className="text-xs text-gray-400 font-mono">{repo.language}</span>
+            <span className="text-xs text-fg-muted font-mono">{repo.language}</span>
           </div>
 
-          <div className="flex items-center gap-4 text-xs text-gray-500">
+          <div className="flex items-center gap-4 text-xs text-fg-muted">
             <div className="flex items-center gap-1">
-              <Star size={14} className={repo.stars > 0 ? 'text-yellow-400' : 'text-gray-600'} />
-              <span className={repo.stars > 0 ? 'text-yellow-400' : 'text-gray-600'}>
+              <Star size={14} className={repo.stars > 0 ? 'text-yellow-400' : 'text-fg-muted'} />
+              <span className={repo.stars > 0 ? 'text-yellow-400' : 'text-fg-muted'}>
                 {repo.stars}
               </span>
             </div>
             <div className="flex items-center gap-1">
-              <GitFork size={14} className={repo.forks > 0 ? 'text-neon-purple' : 'text-gray-600'} />
-              <span className={repo.forks > 0 ? 'text-neon-purple' : 'text-gray-600'}>
+              <GitFork size={14} className={repo.forks > 0 ? 'text-neon-purple' : 'text-fg-muted'} />
+              <span className={repo.forks > 0 ? 'text-neon-purple' : 'text-fg-muted'}>
                 {repo.forks}
               </span>
             </div>

@@ -50,11 +50,11 @@ export const FeaturedProjects = () => {
               </span>
             </div>
 
-            <h3 className="text-lg font-bold text-white mb-2 group-hover:text-neon-blue transition-colors leading-tight">
+            <h3 className="text-lg font-bold text-fg mb-2 group-hover:text-neon-blue transition-colors leading-tight">
               {project.title}
             </h3>
 
-            <p className="text-gray-400 text-sm leading-relaxed mb-4">
+            <p className="text-fg-muted text-sm leading-relaxed mb-4">
               {project.description}
             </p>
 
@@ -62,7 +62,7 @@ export const FeaturedProjects = () => {
               {project.stack.split(', ').map((tech) => (
                 <span
                   key={tech}
-                  className="text-xs font-mono px-2 py-1 rounded-full bg-white/5 text-gray-300 border border-white/10"
+                  className="text-xs font-mono px-2 py-1 rounded-full bg-white/5 text-fg-muted border border-white/10"
                 >
                   {tech}
                 </span>
@@ -73,7 +73,7 @@ export const FeaturedProjects = () => {
               <p className="text-xs text-neon-blue font-semibold uppercase tracking-wider mb-1">
                 {t('projects.results_label')}
               </p>
-              <p className="text-sm text-gray-300">{project.results}</p>
+              <p className="text-sm text-fg-muted">{project.results}</p>
             </div>
 
             <div className="mt-auto flex items-center gap-5 text-sm font-medium">
@@ -86,7 +86,7 @@ export const FeaturedProjects = () => {
                   href={project.code}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors"
+                  className="flex items-center gap-2 text-fg-muted hover:text-fg transition-colors min-h-[24px] py-1.5"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <Github size={14} />

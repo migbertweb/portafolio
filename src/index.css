@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Nada decorativo (glow radial 600px, timeline, blobs) debe generar scroll horizontal.
+   `clip` recorta sin crear contenedor de scroll: no rompe `sticky` ni `fixed`. */
+html,
+body {
+  overflow-x: clip;
+}
+
 :root {
   /* Default Dark Mode Variables */
   --color-bg: #0a0a0a;
@@ -12,6 +19,7 @@
   --color-scroll-track: #0a0a0a;
   --color-scroll-thumb: #333;
   --color-scroll-thumb-hover: #555;
+  --available-accent: #4ade80; /* green-400: dark-theme accent (same as Tailwind green-400) */
 
   /* Gradients */
   --gradient-bg-1: #1a1a1a;
@@ -23,18 +31,19 @@
   --color-bg: #f8f9fa;
   --color-text: #1a1a1a;
   --color-text-muted: #666666;
-  --color-primary: #008891; /* Darker teal/blue for light mode */
+  --color-primary: #005a63; /* Teal for light mode: 7.5:1 on #f8f9fa; worst tinted-badge surface 5.2:1 (>=4.5:1). Was #006a73 (4.18:1 on badge), #008891 before */
   --color-secondary: #9d00d6; /* Darker purple */
   --color-glass: rgba(255, 255, 255, 0.7); /* More opaque white for glass in light mode */
   --color-glass-border: rgba(0, 0, 0, 0.1);
   --color-scroll-track: #f0f0f0;
   --color-scroll-thumb: #ccc;
   --color-scroll-thumb-hover: #999;
+  --available-accent: #047857; /* emerald-700: 5.2:1 on light bg (green-400 fails light) */
 
   /* Gradients - lighter versions */
   --gradient-bg-1: #e0e0e0;
   --gradient-bg-2: rgba(157, 0, 214, 0.05);
-  --gradient-bg-3: rgba(0, 136, 145, 0.05);
+  --gradient-bg-3: rgba(0, 106, 115, 0.05);
 }
 
 @theme {
@@ -44,6 +53,9 @@
     --color-bg
   ); /* Keeping name for compatibility, but mapped to var */
   --color-glass: var(--color-glass);
+  --color-fg: var(--color-text);
+  --color-fg-muted: var(--color-text-muted);
+  --color-available: var(--available-accent);
 
   --font-sans: "Outfit", sans-serif;
 

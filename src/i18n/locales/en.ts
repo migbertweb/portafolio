@@ -1,3 +1,5 @@
+import type { Translation } from '../types';
+
 const en = {
   translation: {
     nav: {
@@ -7,6 +9,8 @@ const en = {
       github: 'GitHub',
       skills: 'Skills',
       contact: 'Contact',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
     },
     hero: {
       role: 'Full Stack & DevOps Engineer',
@@ -16,6 +20,7 @@ const en = {
       download_cv: 'Download CV',
       contact_me: "Let's talk about your project",
       whatsapp: 'WhatsApp',
+      whatsapp_cta: 'WhatsApp',
     },
     about: {
       title: 'About Me',
@@ -80,6 +85,9 @@ const en = {
     youtube: {
       title: 'My Videos',
       description: 'Content about Linux, Docker, Kubernetes and more on my channel @MigbertonLinux',
+      carousel_prev: 'Previous video',
+      carousel_next: 'Next video',
+      carousel_go_to: 'Go to video {{index}}',
     },
     stats: {
       years: '5+',
@@ -166,6 +174,6 @@ const en = {
       og_description: 'Full Stack & DevOps Engineer: PHP, Python, React, Docker, Kubernetes and CI/CD. High-availability applications with zero downtime.',
     },
   },
-};
+} satisfies { translation: Translation };
 
 export default en;

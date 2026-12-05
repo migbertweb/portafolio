@@ -40,15 +40,15 @@ export const OtherExperience = () => {
             className="overflow-hidden"
           >
             <div className="pt-4 space-y-4">
-              <p className="text-sm text-gray-500 px-2">{t('experience.other_intro')}</p>
+              <p className="text-sm text-fg-muted px-2">{t('experience.other_intro')}</p>
               {items.map((job, i) => (
                 <div key={i} className="glass-panel p-5 border-white/5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="text-sm font-bold text-white">{job.role}</h4>
-                    <span className="text-xs font-mono text-gray-500">{job.period}</span>
+                    <h4 className="text-sm font-bold text-fg">{job.role}</h4>
+                    <span className="text-xs font-mono text-fg-muted">{job.period}</span>
                   </div>
-                  <p className="text-xs text-gray-400 mb-2">{job.company}</p>
-                  <p className="text-sm text-gray-500">{job.note}</p>
+                  <p className="text-xs text-fg-muted mb-2">{job.company}</p>
+                  <p className="text-sm text-fg-muted">{job.note}</p>
                 </div>
               ))}
             </div>

@@ -111,7 +111,7 @@ function App() {
   return (
     <div>
       <Navbar />
-      
+
       {/* ProgressBar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-neon-blue to-neon-purple origin-left z-50"
@@ -122,15 +122,16 @@ function App() {
       <CursorFollower />
       <MouseGlow />
 
-      {/* Hero / About Section */}
-      <Section id="about" className="pt-32">
+      <main id="main">
+        {/* Hero / About Section */}
+        <Section id="about" className="pt-32">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="order-2 md:order-1">
-            <motion.h1 
+          <div className="order-1">
+            <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-500 mb-6 leading-tight"
+              className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-fg to-fg-muted mb-6 leading-tight"
             >
               Migbert Yanez
             </motion.h1>
@@ -146,7 +147,7 @@ function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45 }}
-              className="text-sm text-gray-400 font-mono tracking-wide mb-5"
+              className="text-sm text-fg-muted font-mono tracking-wide mb-5"
             >
               {t('hero.stack')}
             </motion.p>
@@ -162,7 +163,7 @@ function App() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.52 }}
-              className="text-sm leading-relaxed mb-6 max-w-lg text-gray-400"
+              className="text-sm leading-relaxed mb-6 max-w-lg text-fg-muted"
             >
               {t('about.content')}
             </motion.p>
@@ -179,24 +180,34 @@ function App() {
               </span>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
               className="flex flex-wrap gap-4"
             >
-              <a 
+              <a
                 href={currentCv}
                 download={`Curriculum-Migbert-Yanez-${currentLanguage}.pdf`}
-                className="px-8 py-3 rounded-full bg-gradient-to-r from-neon-blue to-neon-purple text-white font-bold tracking-wide hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] transition-shadow flex items-center gap-2"
+                className="px-8 py-3 rounded-full bg-gradient-to-r from-neon-blue to-neon-purple text-white font-bold tracking-wide hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] transition-shadow flex items-center gap-2 /* text-white intencional: fondo de acento */"
               >
                 <Download size={18} />
                 {t('hero.download_cv')}
               </a>
 
-              <button 
+              <a
+                href="https://wa.me/5547997470887"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-8 py-3 rounded-full bg-gradient-to-r from-emerald-700 to-emerald-800 text-white font-bold tracking-wide hover:shadow-[0_0_20px_rgba(4,120,87,0.4)] transition-shadow flex items-center gap-2 min-h-[44px] /* text-white intencional: fondo de acento */"
+              >
+                <span className="w-2 h-2 rounded-full bg-white/30 animate-pulse" />
+                {t('hero.whatsapp_cta')}
+              </a>
+
+              <button
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                className="px-8 py-3 rounded-full border border-white/20 hover:border-neon-blue hover:text-neon-blue transition-colors"
+                className="px-8 py-3 rounded-full border border-white/20 hover:border-neon-blue hover:text-neon-blue transition-colors min-h-[44px]"
               >
                 {t('hero.contact_me')}
               </button>
@@ -209,14 +220,14 @@ function App() {
               href="https://wa.me/5547997470887"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-4 text-sm text-gray-500 hover:text-green-400 transition-colors"
+              className="inline-flex items-center gap-2 mt-4 text-sm text-fg-muted hover:text-green-400 transition-colors min-h-[24px]"
             >
               <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
               {t('hero.whatsapp')} →
             </motion.a>
           </div>
           
-          <div className="order-1 md:order-2 flex justify-center">
+          <div className="order-2 flex justify-center">
             <ProfileImage />
           </div>
         </div>
@@ -232,29 +243,29 @@ function App() {
 
       {/* Experience Section */}
       <Section id="experience" title={t('experience.title')}>
-        <div className="space-y-8 relative">
+        <div className="space-y-8 relative overflow-hidden">
           <div className="absolute left-4 md:left-1/2 h-full w-0.5 bg-gradient-to-b from-neon-blue to-purple-900/0"></div>
           
           {(t('experience.jobs', { returnObjects: true }) as Job[]).map((job, index) => (
-            <motion.div 
+            <motion.div
               key={index}
               initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className={`md:w-1/2 ml-12 md:ml-0 relative ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12 md:ml-auto'}`}
+              className={`md:w-1/2 md:ml-12 relative ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12 md:ml-auto'}`}
             >
               <div className={`absolute top-6 w-6 h-6 rounded-full shadow-[0_0_10px_#00f3ff] hidden md:block ${
-                index % 2 === 0 
-                  ? '-right-3 bg-neon-blue' 
+                index % 2 === 0
+                  ? '-right-3 bg-neon-blue'
                   : '-left-3 bg-neon-purple shadow-[0_0_10px_#bc13fe]'
               }`}></div>
               
               <div className={`glass-panel p-8 hover:bg-white/5 transition-colors ${index % 2 !== 0 ? 'border-neon-purple/20' : ''}`}>
-                <span className={`${index % 2 === 0 ? 'text-neon-blue' : 'text-neon-purple'} font-mono text-sm`}>
+                <span className={`text-fg-muted font-mono text-sm`}>
                   {job.period}
                 </span>
-                <h3 className="text-2xl font-bold text-white mt-1">{job.role}</h3>
-                <h4 className="text-gray-400 mb-4">{job.company}</h4>
+                <h3 className="text-2xl font-bold text-fg mt-1">{job.role}</h3>
+                <h4 className="text-fg-muted mb-4">{job.company}</h4>
                 <ul className="space-y-3">
                   {job.bullets.map((bullet, i) => (
                     <li key={i} className="text-sm flex gap-3">
@@ -273,7 +284,7 @@ function App() {
 
       {/* YouTube Videos Section */}
       <Section id="youtube" title={t('youtube.title')}>
-        <p className="text-center text-gray-400 mb-8 max-w-2xl mx-auto">
+        <p className="text-center text-fg-muted mb-8 max-w-2xl mx-auto">
           {t('youtube.description')}
         </p>
         <YoutubeCarousel />
@@ -281,7 +292,7 @@ function App() {
 
       {/* GitHub Repos Section */}
       <Section id="github" title={t('github.title')}>
-        <p className="text-center text-gray-400 mb-8 max-w-2xl mx-auto">
+        <p className="text-center text-fg-muted mb-8 max-w-2xl mx-auto">
           {t('github.description')}
         </p>
         <GitHubRepos />
@@ -291,12 +302,12 @@ function App() {
       <Section id="skills" title={t('skills.title')}>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
            {[
-             { key: 'frontend', icon: <Code size={32} className="text-neon-blue" />, accent: 'border-neon-blue/30 text-neon-blue bg-neon-blue/10' },
-             { key: 'backend', icon: <Server size={32} className="text-neon-purple" />, accent: 'border-neon-purple/30 text-neon-purple bg-neon-purple/10' },
-             { key: 'devops', icon: <Terminal size={32} className="text-green-400" />, accent: 'border-green-400/30 text-green-400 bg-green-400/10' },
-             { key: 'database', icon: <Database size={32} className="text-yellow-400" />, accent: 'border-yellow-400/30 text-yellow-400 bg-yellow-400/10' },
-             { key: 'architecture', icon: <Boxes size={32} className="text-pink-400" />, accent: 'border-pink-400/30 text-pink-400 bg-pink-400/10' },
-             { key: 'process', icon: <GitBranch size={32} className="text-orange-400" />, accent: 'border-orange-400/30 text-orange-400 bg-orange-400/10' },
+             { key: 'frontend', icon: <Code size={32} className="text-neon-blue" />, accent: 'border-neon-blue/30 bg-neon-blue/10' },
+             { key: 'backend', icon: <Server size={32} className="text-neon-purple" />, accent: 'border-neon-purple/30 bg-neon-purple/10' },
+             { key: 'devops', icon: <Terminal size={32} className="text-green-400" />, accent: 'border-green-400/30 bg-green-400/10' },
+             { key: 'database', icon: <Database size={32} className="text-yellow-400" />, accent: 'border-yellow-400/30 bg-yellow-400/10' },
+             { key: 'architecture', icon: <Boxes size={32} className="text-pink-400" />, accent: 'border-pink-400/30 bg-pink-400/10' },
+             { key: 'process', icon: <GitBranch size={32} className="text-orange-400" />, accent: 'border-orange-400/30 bg-orange-400/10' },
            ].map((category, index) => {
              const categorySkills = t(`skills.items.${category.key}`, { returnObjects: true }) as string[];
              return (
@@ -312,10 +323,10 @@ function App() {
               <div className="mb-4 p-4 rounded-full bg-white/5">
                 {category.icon}
               </div>
-              <h3 className="text-xl font-bold text-white mb-4">{t(`skills.categories.${category.key}`)}</h3>
+              <h3 className="text-xl font-bold text-fg mb-4">{t(`skills.categories.${category.key}`)}</h3>
               <div className="flex flex-wrap justify-center gap-2">
                 {categorySkills.map(skill => (
-                  <span key={skill} className={`px-3 py-1 rounded-full text-xs font-mono border ${category.accent}`}>
+                  <span key={skill} className={`px-3 py-1 rounded-full text-xs font-mono border text-fg ${category.accent}`}>
                     {skill}
                   </span>
                 ))}
@@ -336,20 +347,20 @@ function App() {
               viewport={{ once: true }}
               className="mb-8"
             >
-              <span className="inline-block px-5 py-2 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-sm font-mono">
+              <span className="inline-block px-5 py-2 rounded-full bg-green-500/10 border border-green-500/30 text-available text-sm font-mono">
                 {t('contact.available')}
               </span>
             </motion.div>
 
-            <p className="text-xl mb-8 text-gray-400">
+            <p className="text-xl mb-8 text-fg-muted">
               {t('contact.text')}
             </p>
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap justify-center gap-4 mb-12">
-               <a 
+               <a
                   href="mailto:migbert.yanez@gmail.com?subject=Vamos%20conversar%20-%20Freelance"
-                  className="px-8 py-3 rounded-full bg-gradient-to-r from-neon-blue to-neon-purple text-white font-bold tracking-wide hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] transition-shadow flex items-center gap-2"
+                  className="px-8 py-3 rounded-full bg-gradient-to-r from-neon-blue to-neon-purple text-white font-bold tracking-wide hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] transition-shadow flex items-center gap-2 /* text-white intencional: fondo de acento */"
                >
                   <Mail size={18} />
                   {t('contact.schedule')}
@@ -370,33 +381,34 @@ function App() {
             <div className="flex justify-center gap-8">
                <a href="https://wa.me/5547997470887" target="_blank" rel="noopener noreferrer" className="group">
                  <div className="w-16 h-16 rounded-full glass-panel flex items-center justify-center group-hover:bg-green-500/20 transition-all">
-                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 text-white group-hover:text-green-400">
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-8 h-8 text-fg group-hover:text-green-400">
                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                     </svg>
                  </div>
-                 <span className="block mt-2 text-sm text-gray-400 group-hover:text-white">WhatsApp</span>
+                 <span className="block mt-2 text-sm text-fg-muted group-hover:text-fg">WhatsApp</span>
                </a>
                
                <a href="https://github.com/migbertweb" target="_blank" rel="noopener noreferrer" className="group">
                  <div className="w-16 h-16 rounded-full glass-panel flex items-center justify-center group-hover:bg-neon-blue/20 transition-all">
-                    <Github size={32} className="text-white group-hover:text-neon-blue" />
+                    <Github size={32} className="text-fg group-hover:text-neon-blue" />
                  </div>
-                 <span className="block mt-2 text-sm text-gray-400 group-hover:text-white">GitHub</span>
+                 <span className="block mt-2 text-sm text-fg-muted group-hover:text-fg">GitHub</span>
                </a>
 
                <a href="https://linkedin.com/in/migbert-yanez-cana" target="_blank" rel="noopener noreferrer" className="group">
                  <div className="w-16 h-16 rounded-full glass-panel flex items-center justify-center group-hover:bg-neon-blue/20 transition-all">
-                    <Linkedin size={32} className="text-white group-hover:text-neon-blue" />
+                    <Linkedin size={32} className="text-fg group-hover:text-neon-blue" />
                  </div>
-                 <span className="block mt-2 text-sm text-gray-400 group-hover:text-white">LinkedIn</span>
+                 <span className="block mt-2 text-sm text-fg-muted group-hover:text-fg">LinkedIn</span>
                </a>
             </div>
          </div>
-         
-         <footer className="mt-20 text-center text-gray-500 text-sm">
-            <p>{t('contact.footer')}</p>
-         </footer>
       </Section>
+      </main>
+
+      <footer className="mt-20 text-center text-fg-muted text-sm">
+         <p>{t('contact.footer')}</p>
+      </footer>
     </div>
   );
 }

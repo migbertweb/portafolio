@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const videos = [
   {
@@ -42,6 +43,7 @@ const videos = [
 ];
 
 export const YoutubeCarousel = () => {
+  const { t } = useTranslation();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const intervalRef = useRef<number | null>(null);
@@ -102,15 +104,15 @@ export const YoutubeCarousel = () => {
                   
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="w-20 h-20 rounded-full bg-neon-blue/80 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_0_30px_rgba(0,243,255,0.5)]">
-                      <Play size={40} className="text-white ml-2" fill="white" />
+                      <Play size={40} className="text-white ml-2" fill="white" /* text-white intencional: overlay oscuro de vídeo */ />
                     </div>
                   </div>
 
                   <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                    <h3 className="text-xl md:text-2xl font-bold text-white mb-2 line-clamp-2">
+                    <h3 className="text-xl md:text-2xl font-bold text-white mb-2 line-clamp-2 /* text-white intencional: overlay oscuro de vídeo */">
                       {videos[currentIndex].title}
                     </h3>
-                    <p className="text-gray-300 text-sm md:text-base line-clamp-2">
+                    <p className="text-gray-300 text-sm md:text-base line-clamp-2 /* gray intencional: overlay oscuro de vídeo */">
                       {videos[currentIndex].description}
                     </p>
                     <div className="flex items-center gap-2 mt-4 text-neon-blue">
@@ -127,17 +129,17 @@ export const YoutubeCarousel = () => {
         <button
           onClick={prevSlide}
           className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-neon-blue/20 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] transition-all opacity-0 group-hover:opacity-100 md:opacity-100"
-          aria-label="Previous video"
+          aria-label={t('youtube.carousel_prev')}
         >
-          <ChevronLeft size={24} className="text-white" />
+          <ChevronLeft size={24} className="text-fg" />
         </button>
 
         <button
           onClick={nextSlide}
           className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full glass-panel flex items-center justify-center hover:bg-neon-blue/20 hover:shadow-[0_0_20px_rgba(0,243,255,0.4)] transition-all opacity-0 group-hover:opacity-100 md:opacity-100"
-          aria-label="Next video"
+          aria-label={t('youtube.carousel_next')}
         >
-          <ChevronRight size={24} className="text-white" />
+          <ChevronRight size={24} className="text-fg" />
         </button>
       </div>
 
@@ -146,22 +148,27 @@ export const YoutubeCarousel = () => {
           <button
             key={index}
             onClick={() => goToVideo(index)}
-            className={`w-3 h-3 rounded-full transition-all duration-300 ${
-              index === currentIndex 
-                ? 'bg-neon-blue w-8 shadow-[0_0_10px_#00f3ff]' 
+            className={`w-6 h-6 rounded-full transition-all duration-300 flex items-center justify-center ${
+              index === currentIndex
+                ? 'bg-neon-blue shadow-[0_0_10px_#00f3ff]'
                 : 'bg-gray-600 hover:bg-gray-400'
             }`}
-            aria-label={`Go to video ${index + 1}`}
-          />
+            aria-label={t('youtube.carousel_go_to', { index: index + 1 })}
+            aria-current={index === currentIndex ? 'true' : 'false'}
+          >
+            <span className={`w-2 h-2 rounded-full ${
+              index === currentIndex ? 'bg-white' : 'bg-gray-300'
+            }`} />
+          </button>
         ))}
       </div>
 
       <div className="text-center mt-4">
-        <a 
+        <a
           href="https://www.youtube.com/@MigbertonLinux"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-neon-blue hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-neon-blue hover:text-fg transition-colors min-h-[24px]"
         >
           <span className="font-mono text-sm">Visitar canal @MigbertonLinux</span>
           <ExternalLink size={16} />
